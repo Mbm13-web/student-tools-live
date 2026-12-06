@@ -1,0 +1,149 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 222 47% 11%;
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+    --primary: 222 47% 11%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 210 40% 96%;
+    --secondary-foreground: 222 47% 11%;
+    --muted: 210 40% 96%;
+    --muted-foreground: 215 19% 40%;
+    --accent: 226 100% 97%;
+    --accent-foreground: 222 47% 11%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 214 32% 91%;
+    --input: 214 32% 91%;
+    --ring: 239 84% 67%;
+    --radius: 0.85rem;
+
+    --brand-navy: #0f172a;
+    --brand-iris: #6366f1;
+    --brand-sky: #f0f9ff;
+    --brand-slate: #475569;
+    --brand-mist: #eef4ff;
+    --brand-line: #e2e8f0;
+
+    --font-display: "Instrument Serif", "Iowan Old Style", Georgia, serif;
+    --font-heading: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+    --font-body: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background font-body text-foreground antialiased;
+    font-feature-settings: "cv11", "ss01";
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-heading font-semibold tracking-tight text-brand-navy;
+  }
+
+  ::selection {
+    background: #dbeafe;
+    color: #0f172a;
+  }
+}
+
+@layer components {
+  .field-input {
+    @apply h-11 w-full rounded-xl border border-brand-line bg-white px-3.5 text-[15px] text-brand-navy shadow-sm outline-none transition placeholder:text-slate-400 focus:border-brand-iris focus:ring-4 focus:ring-brand-iris/15;
+  }
+
+  .field-label {
+    @apply mb-1.5 block text-[13px] font-medium text-brand-slate;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-brand-navy px-5 py-3 text-[15px] font-semibold text-white shadow-sm transition hover:bg-[#1b2740] focus:outline-none focus:ring-4 focus:ring-brand-navy/15 active:translate-y-px;
+  }
+
+  .btn-iris {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-brand-iris px-5 py-3 text-[15px] font-semibold text-white shadow-sm transition hover:bg-[#4f52e0] focus:outline-none focus:ring-4 focus:ring-brand-iris/25 active:translate-y-px;
+  }
+
+  .btn-quiet {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-brand-line bg-white px-4 py-2.5 text-[14px] font-medium text-brand-slate transition hover:border-slate-300 hover:text-brand-navy focus:outline-none focus:ring-4 focus:ring-brand-navy/10;
+  }
+
+  .card-surface {
+    @apply rounded-2xl border border-brand-line bg-white shadow-soft;
+  }
+
+  .prose-edu {
+    @apply text-[15.5px] leading-[1.75] text-brand-slate;
+  }
+
+  .prose-edu p + p {
+    @apply mt-3.5;
+  }
+
+  .prose-edu strong {
+    @apply font-semibold text-brand-navy;
+  }
+}
+
+.bg-grid {
+  background-image: linear-gradient(to right, rgba(15, 23, 42, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 23, 42, 0.05) 1px, transparent 1px);
+  background-size: 34px 34px;
+  mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 40%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 40%, transparent 100%);
+}
+
+@keyframes st-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.st-rise {
+  animation: st-rise 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .st-rise {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #fff;
+  }
+  .print-plain {
+    border: none !important;
+    box-shadow: none !important;
+  }
+}
